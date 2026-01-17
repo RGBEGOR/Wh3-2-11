@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Китайская Народная Республика в 1991–2017 годах</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 100px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Таблица ===== */
+    .table-wrap{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      overflow:hidden;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.22);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:12px 12px;
+      background:rgba(212,175,55,.10);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+    }
+    tbody td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      vertical-align:top;
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+    .td-muted{ color:rgba(183,195,214,.95); }
+
+    /* ===== Термины ===== */
+    .terms{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .term-card{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.20);
+    }
+    .term-card h3{
+      margin:0 0 6px 0;
+      font-size:15px;
+      color:#fff;
+    }
+    .term-card p{
+      margin:0;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+      line-height:1.35;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 92px 14px 1fr; }
+      .terms{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.2 Китайская Народная Республика в 1991-2017 годах</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Политическое развитие КНР</h2>
+      <p>
+        После распада системы социализма в СССР крупнейшим социалистическим государством стала
+        <span class="mark" data-title="Факт" data-desc="В 1990–2010-х годах КНР сохраняла социалистическую модель с «китайской спецификой».">
+          Китайская Народная Республика (КНР).
+        </span>
+        Здесь продолжалось строительство «китайского социализма».
+      </p>
+      <p>
+        <span class="mark" data-title="Ключевая особенность" data-desc="Политическая система Китая в этот период — ведущая роль КПК.">
+          Правительство возглавляет единственная Коммунистическая партия Китая (КПК).
+        </span>
+        Это определяло стабильность власти и направление реформ.
+      </p>
+      <p>
+        После подавления в 1989 году мирной демонстрации на площади Тяньаньмэнь в течение трёх лет
+        в политической жизни страны не происходило серьёзных изменений. Переломом стал 1992 год:
+        во время поездки в южные провинции Дэн Сяопин подчеркнул невозможность прекращения экономических реформ.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="КНР: политическое развитие" title="КНР: политическое развитие">
+        <div class="caption">Политическая система КНР: ведущая роль КПК и курс на реформы</div>
+      </div>
+
+      <p>
+        В этот период Дэн Сяопин объявил своим преемником мэра Шанхая Цзян Цзэминя.
+        Государственный аппарат был сокращён наполовину, а пожилых чиновников сменили молодые кадры.
+        Позднее генеральный секретарь КПК ушёл в отставку, и на эту должность был избран Ху Цзиньтао.
+      </p>
+
+      <p>
+        <span class="mark" data-title="2012 год" data-desc="С 2012 года курс руководства связан с идеей «китайской мечты».">
+          Руководителей КПК и КНР во главе с Си Цзиньпином (с 2012 года) объединяла идея претворения в жизнь «китайской мечты».
+        </span>
+        В широком смысле это «возрождение китайской нации» в два шага:
+        к 2021 году — общество средней зажиточности, к 2049 году — встать в один ряд с развитыми странами мира.
+      </p>
+    </section>
+
+    <section>
+      <h2>Экономические преобразования</h2>
+      <p>
+        После событий 1989 года против Китая вводились санкции, однако реформы продолжались.
+        Для их успешного осуществления пришлось отказаться от ряда мероприятий эпохи Мао Цзэдуна.
+      </p>
+      <p>
+        В первую очередь были ликвидированы коллективные хозяйства.
+        Крестьянам разрешили реализовывать часть урожая на рынке,
+        а в городах и деревнях поощрялась организация небольших предприятий.
+        <span class="mark" data-title="Цитата-смысл" data-desc="Идея реформ: стимул к предпринимательству и росту благосостояния.">
+          «Быть богатым — это восхитительно», — говорил Дэн Сяопин.
+        </span>
+      </p>
+      <p>
+        Четыре прибрежные области были объявлены особыми экономическими зонами,
+        где создавались благоприятные условия для иностранных инвесторов.
+      </p>
+      <p>
+        <span class="mark" data-title="1997 год" data-desc="Февраль 1997: смерть Дэн Сяопина; сентябрь 1997: программа модернизации госсектора.">
+          В феврале 1997 года умер «отец китайских реформ» Дэн Сяопин, а в сентябре КПК приняла «Программу модернизации государственного сектора».
+        </span>
+        Было решено отказаться от нерентабельных государственных банков и предприятий.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Дэн Сяопин и реформы" title="Дэн Сяопин и реформы">
+        <div class="caption">Дэн Сяопин и курс реформ: рыночные элементы и специальные экономические зоны</div>
+      </div>
+
+      <p>
+        В результате реформ за последние двадцать лет XX века ВВП Китая вырос более чем в шесть раз.
+        Руководство КНР эффективно использовало и первое двадцатилетие XXI века,
+        рассматривая его как «период стратегических возможностей» для усиления экономического,
+        военного и внешнеполитического могущества.
+      </p>
+
+      <p>
+        <span class="mark" data-title="2001 год" data-desc="2001: вступление Китая в ВТО усилило интеграцию в мировую экономику и экспорт.">
+          В 2001 году Китай стал членом Всемирной торговой организации (ВТО).
+        </span>
+        Используя возможности мирового рынка, Китай сохранял высокие темпы роста и укреплял позиции в мировой экономике.
+      </p>
+
+      <p>
+        На XIX съезде КПК (октябрь 2017 года) Си Цзиньпин заявил, что к середине XXI века
+        Китай превратится в современное великое социалистическое государство.
+      </p>
+    </section>
+
+    <section>
+      <h2>Социальные проблемы и вызовы</h2>
+      <p>
+        Несмотря на высокий экономический рост, в начале XXI века Китай столкнулся с серьёзными проблемами:
+        усилился разрыв в доходах между богатыми и бедными.
+      </p>
+      <p>
+        Среди актуальных проблем:
+        <span class="mark" data-title="Демография" data-desc="Политика «одна семья — один ребёнок» привела к старению населения и сокращению доли молодёжи.">
+          быстрое старение населения вследствие политики «одна семья — один ребёнок».
+        </span>
+      </p>
+      <p>
+        Ещё одна острая проблема — экология: индустриализация и урбанизация усилили выбросы вредных газов,
+        а в деревнях часто сохранялось загрязнение воды. Правительство разработало меры по улучшению экологической обстановки,
+        и одной из задач XXI века было объявлено создание экологически чистой среды.
+      </p>
+      <p>
+        <span class="mark" data-title="Безопасность" data-desc="Террористическая угроза особенно отмечалась в СУАР; в 2013 году упоминалось около 200 терактов.">
+          Ещё одной актуальной проблемой считается терроризм, особенно в Синьцзян-Уйгурском автономном округе (СУАР).
+        </span>
+        В 2013 году было совершено около 200 террористических актов.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Социальные и экологические проблемы" title="Социальные и экологические проблемы">
+        <div class="caption">Социальные вызовы: неравенство, демография, экология, безопасность</div>
+      </div>
+
+      <p>
+        В начале XXI века реформы были направлены не только на экономику:
+        внимание уделялось социально-экономическим проблемам (различия город/деревня, запад/восток),
+        а также дальнейшему развитию рыночных отношений.
+      </p>
+    </section>
+
+    <section>
+      <h2>Внешняя политика и отношения с США</h2>
+      <p>
+        Китай является постоянным членом Совета Безопасности ООН.
+        Западные страны критикуют внешнюю политику КНР за поддержку КНДР,
+        однако Китай проводит линию на повышение собственной роли в мировой политике
+        и часто занимает нейтральную позицию по многим вопросам.
+      </p>
+      <p>
+        США остаются основным торговым партнёром Китая, но в отношениях присутствуют противоречия:
+        США стремятся усилить влияние в Азиатско-Тихоокеанском регионе,
+        Китай этому противодействует, что обостряет ситуацию и стимулирует гонку вооружений.
+      </p>
+      <p>
+        <span class="mark" data-title="Ноябрь 2017" data-desc="В ноябре 2017 года Дональд Трамп посетил Китай; сообщалось о торговых договорённостях на сумму более 250 млрд долларов.">
+          В ноябре 2017 года президент США Д. Трамп прибыл в Китай с официальным визитом, после чего были заключены соглашения по экономическому сотрудничеству на сумму свыше 250 млрд долларов.
+        </span>
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Внешняя политика КНР" title="Внешняя политика КНР">
+        <div class="caption">Внешняя политика: роль в ООН, отношения с США, рост влияния в Азии и Африке</div>
+      </div>
+
+      <p>
+        Главная цель внешней политики КНР — усиление влияния в странах Азии и Африки,
+        чему способствует экономическая, военная и политическая мощь страны.
+      </p>
+
+      <div class="table-wrap" aria-label="Ключевые ориентиры внешней политики">
+        <table>
+          <thead>
+            <tr>
+              <th>Позиция</th>
+              <th>Факт</th>
+              <th>Смысл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ООН</td>
+              <td class="td-muted">Постоянный член СБ</td>
+              <td>Влияние на мировые решения</td>
+            </tr>
+            <tr>
+              <td>АТР</td>
+              <td class="td-muted">Соперничество с США</td>
+              <td>Борьба за влияние в регионе</td>
+            </tr>
+            <tr>
+              <td>Азия и Африка</td>
+              <td class="td-muted">Рост присутствия</td>
+              <td>Расширение экономических и политических связей</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Пояснение терминов</h2>
+      <div class="terms" aria-label="Термины по теме">
+        <div class="term-card">
+          <h3>КПК</h3>
+          <p>Коммунистическая партия Китая — единственная руководящая партия, определяющая политический курс КНР.</p>
+        </div>
+        <div class="term-card">
+          <h3>Особые экономические зоны</h3>
+          <p>Районы с льготными условиями для инвесторов и бизнеса, созданные для ускорения развития экономики.</p>
+        </div>
+        <div class="term-card">
+          <h3>ВТО</h3>
+          <p>Всемирная торговая организация: вступление (2001) укрепило участие Китая в мировой торговле.</p>
+        </div>
+        <div class="term-card">
+          <h3>Урбанизация</h3>
+          <p>Процесс роста городов и концентрации в них политической, экономической и культурной жизни.</p>
+        </div>
+      </div>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="КНР: общий обзор" title="КНР: общий обзор">
+        <div class="caption">КНР 1991–2017: реформа + рост + вызовы (социальные, экологические, внешнеполитические)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых дат КНР 1991–2017">
+        <div class="tl-row">
+          <div class="tl-year">1989</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Тяньаньмэнь:</strong> подавление мирной демонстрации; затем период политической «паузы».</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1992</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Курс на реформы:</strong> южный визит Дэн Сяопина и тезис о невозможности остановки реформ.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1997</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Поворот:</strong> смерть Дэн Сяопина и «Программа модернизации госсектора» КПК.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2001</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>ВТО:</strong> вступление Китая и усиление роли в мировой экономике.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2012</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Си Цзиньпин:</strong> курс «китайской мечты» и цели 2021/2049.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2013</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Проблемы:</strong> отмечались террористические угрозы (особенно в СУАР).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Окт. 2017</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>XIX съезд КПК:</strong> заявление о цели превращения Китая в великое социалистическое государство к середине XXI века.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Ключевой факт</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — появится подсказка. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT Китайская Народная Республика в 1991-2017 годах
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const DEFAULT_DESC = "Это ключевой факт: запомните формулировку и (если есть) дату — они часто используются в проверочных работах.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Ключевой факт";
+        tpDesc.textContent  = el.getAttribute('data-desc') || DEFAULT_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
+
